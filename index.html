@@ -1,0 +1,521 @@
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusCare Complaint Management System</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="auth-required">
+  <section class="auth-screen" id="authScreen" aria-labelledby="authTitle">
+    <div class="auth-visual">
+      <a class="brand auth-brand" href="#login" aria-label="CampusCare login">
+        <img class="img" src="https://file.aiquickdraw.com/imgcompressed/img/compressed_388990b1a39961b7efa13451361389c5.webp"  alt="CampusMate Logo">
+        <span style="padding: 5px;">
+          <strong>Campus Mate</strong>
+          <small>Complaint Desk</small>
+        </span>
+      </a>
+      <div class="auth-copy">
+        <p class="eyebrow">Secure Portal</p>
+        <h1 id="authTitle">Student and admin login</h1>
+        <p>Raise, track, assign, and resolve campus complaints from one organized workspace.</p>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-tabs" role="tablist" aria-label="Login type">
+        <button class="auth-tab" id="studentTab" type="button" role="tab" aria-selected="false"
+          aria-controls="studentLogin" data-login-tab="student">Student</button>
+        <button class="auth-tab active" id="adminTab" type="button" role="tab" aria-selected="true"
+          aria-controls="adminLogin" data-login-tab="admin">Admin</button>
+      </div>
+
+      <form class="login-form" id="studentLogin" aria-labelledby="studentTab">
+        <h2>Student Login</h2>
+        <label>
+          Roll Number
+          <input name="roll" type="text" placeholder="BT21CSE045" required="">
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" placeholder="Enter password" required="">
+        </label>
+        <button class="primary-button" type="submit">Login as Student</button>
+      </form>
+
+      <form class="login-form active" id="adminLogin" aria-labelledby="adminTab">
+        <h2>Admin Login</h2>
+        <label>
+          Admin Email
+          <input name="email" type="email" placeholder="admin@college.edu" required="">
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" placeholder="Enter password" required="">
+        </label>
+        <button class="primary-button" type="submit">Login as Admin</button>
+      </form>
+    </div>
+  </section>
+
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="#dashboard" aria-label="CampusCare home">
+      <span class="brand-mark">C</span>
+      <span>
+        <strong>CampusCare</strong>
+        <small>Complaint Desk</small>
+      </span>
+    </a>
+
+    <nav class="nav">
+      <a class="nav-link active" href="#dashboard" data-view="dashboard">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z"></path>
+        </svg>
+        Dashboard
+      </a>
+      <a class="nav-link student-only" href="#new-complaint" data-view="new-complaint">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4Z"></path>
+        </svg>
+        New Complaint
+      </a>
+      <a class="nav-link" href="#tracking" data-view="tracking">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path
+            d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-2.34-5.66L15 9h7V2l-2.93 2.93A9.97 9.97 0 0 0 12 2Zm-1 5h2v5.1l4.2 2.5-1 1.72-5.2-3.1V7Z">
+          </path>
+        </svg>
+        Track Status
+      </a>
+      <a class="nav-link admin-only" href="#admin" data-view="admin">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path
+            d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm0 2.14L18 6.4V11c0 3.9-2.46 7.76-6 8.88C8.46 18.76 6 14.9 6 11V6.4l6-2.26Zm-1 4.86h2v2h-2V9Zm0 4h2v5h-2v-5Z">
+          </path>
+        </svg>
+        Admin Panel
+      </a>
+    </nav>
+
+    <div class="help-card">
+      <p>Emergency?</p>
+      <strong>Call 1800-102-CARE</strong>
+      <span>Available 9 AM - 6 PM</span>
+      <button class="logout-button" id="sidebarLogout" type="button">Logout</button>
+    </div>
+  </aside>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Open menu" title="Open menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M4 6h16v2H4V6Zm0 5h16v2H4v-2Zm0 5h16v2H4v-2Z"></path>
+        </svg>
+      </button>
+      <div>
+        <p class="eyebrow">Online Complaint Management System</p>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="top-actions">
+        <div class="account-chip" id="accountChip">
+          <span id="roleBadge">Student</span>
+          <strong id="accountName">Guest</strong>
+        </div>
+        <div class="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m21 19.6-5.2-5.2a7 7 0 1 0-1.4 1.4l5.2 5.2L21 19.6ZM4 10a6 6 0 1 1 12 0 6 6 0 0 1-12 0Z"></path>
+          </svg>
+          <input id="globalSearch" type="search" placeholder="Search complaints">
+        </div>
+        <button class="primary-button student-only" type="button" data-view-jump="new-complaint">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4Z"></path>
+          </svg>
+          Raise Complaint
+        </button>
+        <button class="ghost-button" id="topLogout" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section class="view active" id="dashboard" aria-labelledby="dashboardTitle">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Student Support Portal</p>
+          <h2 id="dashboardTitle">Resolve campus issues faster, with clear tracking.</h2>
+          <p>Students can submit complaints, departments can update progress, and admins can monitor response quality
+            from one place.</p>
+          <div class="hero-actions">
+            <button class="primary-button student-only" type="button" data-view-jump="new-complaint">Submit
+              Issue</button>
+            <button class="ghost-button" type="button" data-view-jump="tracking">Check Status</button>
+          </div>
+        </div>
+        <img
+          src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+          alt="Students walking on a college campus">
+      </div>
+
+      <div class="stats-grid" aria-label="Complaint statistics">
+        <article class="stat-card">
+          <span class="stat-label">Total Complaints</span>
+          <strong id="totalCount">4</strong>
+          <small>All submitted cases</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">In Progress</span>
+          <strong id="progressCount">1</strong>
+          <small>Currently being handled</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Resolved</span>
+          <strong id="resolvedCount">1</strong>
+          <small>Closed successfully</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Avg. Response</span>
+          <strong>18h</strong>
+          <small>Based on sample records</small>
+        </article>
+      </div>
+
+      <section class="content-band">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Recent Activity</p>
+            <h2>Latest Complaints</h2>
+          </div>
+          <select id="dashboardFilter" aria-label="Filter latest complaints">
+            <option value="all">All status</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+        <div class="complaint-list" id="latestComplaints">
+          <article class="complaint-card">
+            <div>
+              <span class="ticket-id">CMP-1004</span>
+              <h3>Bus route timing mismatch</h3>
+              <p>The morning bus for route 4 is arriving 20 minutes earlier than the published schedule.</p>
+              <div class="complaint-meta">
+                <span>Transport</span>
+                <span>Arjun Verma</span>
+                <span>2026-07-03</span>
+              </div>
+            </div>
+            <div>
+              <span class="status Pending">Pending</span>
+              <span class="priority Medium">Medium</span>
+            </div>
+          </article>
+
+          <article class="complaint-card">
+            <div>
+              <span class="ticket-id">CMP-1003</span>
+              <h3>Campus Wi-Fi login issue</h3>
+              <p>I cannot log in to campus Wi-Fi from my laptop. It shows invalid credentials.</p>
+              <div class="complaint-meta">
+                <span>IT Support</span>
+                <span>Priya Nair</span>
+                <span>2026-07-02</span>
+              </div>
+            </div>
+            <div>
+              <span class="status In-Progress">In Progress</span>
+              <span class="priority Urgent">Urgent</span>
+            </div>
+          </article>
+
+          <article class="complaint-card">
+            <div>
+              <span class="ticket-id">CMP-1002</span>
+              <h3>Library card renewal delay</h3>
+              <p>My library card renewal is pending even after submitting the form last week.</p>
+              <div class="complaint-meta">
+                <span>Library</span>
+                <span>Rohan Mehta</span>
+                <span>2026-06-29</span>
+              </div>
+            </div>
+            <div>
+              <span class="status Resolved">Resolved</span>
+              <span class="priority Low">Low</span>
+            </div>
+          </article>
+
+          <article class="complaint-card">
+            <div>
+              <span class="ticket-id">CMP-1001</span>
+              <h3>Hostel room fan not working</h3>
+              <p>The ceiling fan in room B-214 has not worked for three days. Please send maintenance support.</p>
+              <div class="complaint-meta">
+                <span>Hostel</span>
+                <span>Ananya Sharma</span>
+                <span>2026-07-01</span>
+              </div>
+            </div>
+            <div>
+              <span class="status Pending">Pending</span>
+              <span class="priority High">High</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="new-complaint" aria-labelledby="newComplaintTitle">
+      <div class="form-layout">
+        <section class="form-panel">
+          <p class="eyebrow">Complaint Form</p>
+          <h2 id="newComplaintTitle">Submit a new complaint</h2>
+          <form id="complaintForm">
+            <div class="field-grid">
+              <label>
+                Full Name
+                <input name="name" type="text" placeholder="Enter your name" required="">
+              </label>
+              <label>
+                Roll Number
+                <input name="roll" type="text" placeholder="BT21CSE045" required="">
+              </label>
+              <label>
+                Department
+                <select name="department" required="">
+                  <option value="">Select department</option>
+                  <option>Hostel</option>
+                  <option>Academics</option>
+                  <option>Library</option>
+                  <option>Transport</option>
+                  <option>IT Support</option>
+                  <option>Maintenance</option>
+                </select>
+              </label>
+              <label>
+                Priority
+                <select name="priority" required="">
+                  <option>Medium</option>
+                  <option>Low</option>
+                  <option>High</option>
+                  <option>Urgent</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Complaint Title
+              <input name="title" type="text" placeholder="Short title of your issue" required="">
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="5" placeholder="Explain the issue clearly" required=""></textarea>
+            </label>
+            <button class="primary-button submit-button" type="submit">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m2 21 21-9L2 3v7l15 2-15 2v7Z"></path>
+              </svg>
+              Submit Complaint
+            </button>
+          </form>
+        </section>
+
+        <aside class="info-panel">
+          <h3>What happens next?</h3>
+          <ol>
+            <li>Your complaint gets a unique ticket ID.</li>
+            <li>The correct department receives the issue.</li>
+            <li>You can track progress from the status page.</li>
+          </ol>
+          <div class="notice">
+            <strong>Tip</strong>
+            <span>Add room number, date, screenshots, or exact location in the description for faster resolution.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="tracking" aria-labelledby="trackingTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Status Tracking</p>
+          <h2 id="trackingTitle">Find and track your complaint</h2>
+        </div>
+      </div>
+      <div class="tracking-panel">
+        <label>
+          Complaint ID or keyword
+          <input id="trackInput" type="text" placeholder="Example: CMP-1003 or Wi-Fi">
+        </label>
+        <button class="primary-button" id="trackButton" type="button">Track</button>
+      </div>
+      <div class="complaint-list" id="trackingResults">
+        <article class="complaint-card">
+          <div>
+            <span class="ticket-id">CMP-1001</span>
+            <h3>Hostel room fan not working</h3>
+            <p>The ceiling fan in room B-214 has not worked for three days. Please send maintenance support.</p>
+            <div class="complaint-meta">
+              <span>Hostel</span>
+              <span>Ananya Sharma</span>
+              <span>2026-07-01</span>
+            </div>
+          </div>
+          <div>
+            <span class="status Pending">Pending</span>
+            <span class="priority High">High</span>
+          </div>
+        </article>
+
+        <article class="complaint-card">
+          <div>
+            <span class="ticket-id">CMP-1002</span>
+            <h3>Library card renewal delay</h3>
+            <p>My library card renewal is pending even after submitting the form last week.</p>
+            <div class="complaint-meta">
+              <span>Library</span>
+              <span>Rohan Mehta</span>
+              <span>2026-06-29</span>
+            </div>
+          </div>
+          <div>
+            <span class="status Resolved">Resolved</span>
+            <span class="priority Low">Low</span>
+          </div>
+        </article>
+
+        <article class="complaint-card">
+          <div>
+            <span class="ticket-id">CMP-1003</span>
+            <h3>Campus Wi-Fi login issue</h3>
+            <p>I cannot log in to campus Wi-Fi from my laptop. It shows invalid credentials.</p>
+            <div class="complaint-meta">
+              <span>IT Support</span>
+              <span>Priya Nair</span>
+              <span>2026-07-02</span>
+            </div>
+          </div>
+          <div>
+            <span class="status In-Progress">In Progress</span>
+            <span class="priority Urgent">Urgent</span>
+          </div>
+        </article>
+
+        <article class="complaint-card">
+          <div>
+            <span class="ticket-id">CMP-1004</span>
+            <h3>Bus route timing mismatch</h3>
+            <p>The morning bus for route 4 is arriving 20 minutes earlier than the published schedule.</p>
+            <div class="complaint-meta">
+              <span>Transport</span>
+              <span>Arjun Verma</span>
+              <span>2026-07-03</span>
+            </div>
+          </div>
+          <div>
+            <span class="status Pending">Pending</span>
+            <span class="priority Medium">Medium</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="admin" aria-labelledby="adminTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Admin Panel</p>
+          <h2 id="adminTitle">Manage complaints</h2>
+        </div>
+        <div class="segmented" role="group" aria-label="Admin filters">
+          <button class="segment active" type="button" data-admin-filter="all">All</button>
+          <button class="segment" type="button" data-admin-filter="Pending">Pending</button>
+          <button class="segment" type="button" data-admin-filter="In Progress">In Progress</button>
+          <button class="segment" type="button" data-admin-filter="Resolved">Resolved</button>
+        </div>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Student</th>
+              <th>Department</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminRows">
+            <tr>
+              <td><strong>CMP-1001</strong></td>
+              <td>Ananya Sharma<br><span class="ticket-id">BT22CSE041</span></td>
+              <td>Hostel</td>
+              <td><span class="priority High">High</span></td>
+              <td><span class="status Pending">Pending</span></td>
+              <td>
+                <select data-status-id="CMP-1001" aria-label="Change status for CMP-1001">
+                  <option selected="">Pending</option>
+                  <option>In Progress</option>
+                  <option>Resolved</option>
+                </select>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>CMP-1002</strong></td>
+              <td>Rohan Mehta<br><span class="ticket-id">BT22ECE018</span></td>
+              <td>Library</td>
+              <td><span class="priority Low">Low</span></td>
+              <td><span class="status Resolved">Resolved</span></td>
+              <td>
+                <select data-status-id="CMP-1002" aria-label="Change status for CMP-1002">
+                  <option>Pending</option>
+                  <option>In Progress</option>
+                  <option selected="">Resolved</option>
+                </select>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>CMP-1003</strong></td>
+              <td>Priya Nair<br><span class="ticket-id">BT21IT033</span></td>
+              <td>IT Support</td>
+              <td><span class="priority Urgent">Urgent</span></td>
+              <td><span class="status In-Progress">In Progress</span></td>
+              <td>
+                <select data-status-id="CMP-1003" aria-label="Change status for CMP-1003">
+                  <option>Pending</option>
+                  <option selected="">In Progress</option>
+                  <option>Resolved</option>
+                </select>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>CMP-1004</strong></td>
+              <td>Arjun Verma<br><span class="ticket-id">BT23ME012</span></td>
+              <td>Transport</td>
+              <td><span class="priority Medium">Medium</span></td>
+              <td><span class="status Pending">Pending</span></td>
+              <td>
+                <select data-status-id="CMP-1004" aria-label="Change status for CMP-1004">
+                  <option selected="">Pending</option>
+                  <option>In Progress</option>
+                  <option>Resolved</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+
+
+</body>
+
+</html>
